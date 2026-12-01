@@ -39,6 +39,25 @@ Remote MCP には API キー（`Authorization: Bearer sh_...`、または `X-API
 
 プランで利用できる機能でも、API キーのスコープ、ユーザー権限、対象リソースへのアクセス権、外部サービスの接続が必要です。他ユーザーの権限管理には Root または委譲された SA2 の権限が必要です。
 
+## プランと利用枠
+
+ShanoneのプランはFree・Plus・Pro・Enterpriseの4種類です。
+
+| プラン | 月額（USD） | 月間Tool Call | SA2サービスアカウント数 |
+|---|---|---|---|
+| Free | $0 | 200 | 0 |
+| Plus | $20 | 5,000 | 最大3 |
+| Pro | $30 | 10,000 | 最大10 |
+| Enterprise | 個別契約 | カスタム | 個別契約 |
+
+ワークスペースへのユーザー追加は全プラン無制限で、SA2サービスアカウント数の上限とは別です。
+
+Freeでは、権限・提供者条件に従って対応する連携ツールと複数OAuthアカウントの連携を利用できます。**Plus以上では、Skills・Analytics・Contexts・Webhooks・Custom MCPを含むShanone MCPの全機能を利用できます。** ProはTool Call枠とSA2サービスアカウント数の上限が増えるプランで、これらの機能を利用するためにProへ変更する必要はありません。
+
+Custom MCPは、外部MCPサーバーをShanoneへ接続する機能です。エージェントからShanone自身のMCPサーバーへの接続とは別です。
+
+プラン契約だけでユーザーやリソースの権限は付与されず、インストール済みのローカルプロキシが対応するツールも変わりません。実際の一覧は接続先の `tools/list` で確認してください。プランの詳細は[料金ページ](https://shanone.ai/ja/pricing)を参照してください。
+
 ## ツールの分類と課金
 
 | 分類 | 件数 | 利用プラン | Tool Call の消費 |
@@ -47,8 +66,8 @@ Remote MCP には API キー（`Authorization: Bearer sh_...`、または `X-API
 | 外部ツールの検索・一覧・スキーマ | 3 | Free 以上 | 非課金 |
 | 外部ツールの実行 | 1 | Free 以上 | 実行した外部ツールの課金ルールに従う |
 | 接続一覧・接続確認 | 2 | Free 以上 | 非課金 |
-| スキル・ファイル・フォルダー操作 | 13 | Plus / Pro / Team / Enterprise | 成功時に 1 回 |
-| Analytics集計・ログ検索・詳細 | 3 | Plus / Pro / Team / Enterprise | 成功時に1回（ページごと） |
+| スキル・ファイル・フォルダー操作 | 13 | Plus / Pro / Enterprise | 成功時に 1 回 |
+| Analytics集計・ログ検索・詳細 | 3 | Plus / Pro / Enterprise | 成功時に1回（ページごと） |
 | サービス一覧・権限管理・引数ポリシー | 9 | Free 以上 | 非課金 |
 
 Free でもスキル 13 ツールの名前・説明・入力スキーマは表示されます。実行時にはサーバーがプランを確認し、Free の場合はスキルデータにアクセスする前に `PLAN_UPGRADE_REQUIRED` を返します。

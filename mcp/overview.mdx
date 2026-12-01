@@ -39,6 +39,25 @@ Remote MCP requires an API key (`Authorization: Bearer sh_...`, or `X-API-Key`) 
 
 Plan availability does not replace API-key scopes, user permissions, resource access, or provider connections. Managing other users’ permissions requires Root or delegated SA2 access.
 
+## Plans and allowances
+
+Shanone offers Free, Plus, Pro, and Enterprise plans.
+
+| Plan | Monthly price (USD) | Monthly Tool Calls | SA2 service accounts |
+|---|---|---|---|
+| Free | $0 | 200 | 0 |
+| Plus | $20 | 5,000 | Up to 3 |
+| Pro | $30 | 10,000 | Up to 10 |
+| Enterprise | Individually agreed | Custom | Individually agreed |
+
+Workspace members are unlimited on every plan, separately from SA2 service account limits.
+
+Free includes supported integration tools and multiple OAuth account connections, subject to permissions and provider terms. **Plus and above include all Shanone MCP features: Skills, Analytics, Contexts, Webhooks, and Custom MCP.** Pro increases the Tool Call allowance and SA2 service account limit; these features do not require Pro.
+
+Custom MCP means connecting an external MCP server to Shanone. It is separate from connecting your agent to Shanone's own MCP server.
+
+Plan access does not grant user or resource permissions, or change which tools an installed local proxy supports. Check your endpoint's `tools/list` for its catalog. See [Pricing](https://shanone.ai/pricing) for plan details.
+
 ## Tool categories and billing
 
 | Category | Count | Plans | Tool Call consumption |
@@ -47,8 +66,8 @@ Plan availability does not replace API-key scopes, user permissions, resource ac
 | Provider discovery, listing, and schema | 3 | Free and above | Non-billable |
 | Provider execution | 1 | Free and above | Underlying tool’s billing rules |
 | Connection listing and verification | 2 | Free and above | Non-billable |
-| Skills, files, and folders | 13 | Plus / Pro / Team / Enterprise | 1 on success |
-| Analytics aggregation, search, and detail | 3 | Plus / Pro / Team / Enterprise | 1 on success, per page |
+| Skills, files, and folders | 13 | Plus / Pro / Enterprise | 1 on success |
+| Analytics aggregation, search, and detail | 3 | Plus / Pro / Enterprise | 1 on success, per page |
 | Service listing, permissions, and argument policies | 9 | Free and above | Non-billable |
 
 Free users can still discover all 13 skill tools, including their names, descriptions, and input schemas. The server checks the plan at execution time and returns `PLAN_UPGRADE_REQUIRED` before accessing skill data on Free.

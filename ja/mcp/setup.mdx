@@ -132,7 +132,7 @@ X-Org-Id: org_xxxxxxxxxxxxxxxx
 
 ## プランと接続先の確認
 
-- Remote Skills は Plus / Pro / Team / Enterprise で利用できます。Free でもツールは表示されますが、実行時は `PLAN_UPGRADE_REQUIRED` になります。
+- Skills・Analytics・Contexts・Webhooks・Custom MCPは、すべてPlus以上で利用できます。月間Tool Call枠とSA2サービスアカウント数は[プランと利用枠](/ja/mcp/overview#プランと利用枠)を参照してください。
 - `shanone_health_check` は Shanone への接続確認です。Gmail など外部サービスの認証確認には `shanone_check_connection` を使います。
 - Gmail の実行には `shanone_list_connections` で取得した `connection_id` が必要です。`CONNECTION_SELECTION_REQUIRED` が返ったら ID を指定してください。
 - `shanone_create_execution_context`、`shanone_get_execution_context`、`shanone_switch_connection` は削除されました。クライアントのツール一覧を更新してください。

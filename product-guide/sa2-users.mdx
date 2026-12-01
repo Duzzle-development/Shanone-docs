@@ -1,12 +1,12 @@
 ---
 title: "SA2 Users"
-description: "Shanone's two-tier user model: one Root account holder, and any number of delegated SA2 users with scoped access."
+description: "Shanone's two-tier user model: one Root account holder, and SA2 service accounts with scoped access within your plan's limit."
 icon: "users"
 ---
 
 ## Root vs. SA2
 
-Every Shanone account has exactly one **Root** user and, optionally, any number of **SA2** users: Shanone's term for a delegated, scoped-access teammate. If you know AWS IAM, the shape is the same: one root account, many IAM users underneath it.
+Every Shanone account has exactly one **Root** user and can add **SA2 service accounts** with delegated, scoped access within the plan's limit. If you know AWS IAM, the shape is the same: one root account, many IAM users underneath it.
 
 | | Root | SA2 |
 |---|---|---|
@@ -19,6 +19,8 @@ Every Shanone account has exactly one **Root** user and, optionally, any number 
 <Note>
 There's exactly one Root user per organization. To hand off ownership, transfer the organization rather than trying to create a second Root.
 </Note>
+
+SA2 service account limits are 0 on Free, up to 3 on Plus, up to 10 on Pro, and individually agreed on Enterprise. Workspace members are unlimited on every plan, separately from SA2 limits. See [Plans and allowances](/mcp/overview#plans-and-allowances).
 
 ## Creating an SA2 user
 

@@ -66,6 +66,8 @@ Migrate code that reads fields directly from the parsed root to `data`, and remo
 
 Errors without a supplied service code use `TOOL_ERROR`. `retryable` defaults to `false` unless supplied by the service; it does not authorize repeating an operation that may already have had an effect. SDK argument validation failures use `INVALID_ARGUMENTS`; unknown MCP tool names use `UNKNOWN_TOOL`. Transport/authentication failures can reject a request before a tool response exists.
 
+Skills, Analytics, Contexts, Webhooks, and Custom MCP are all available on Plus and above. See [Plans and allowances](/mcp/overview#plans-and-allowances) for monthly Tool Call allowances and SA2 service account limits.
+
 ## Plans, billing, and Analytics
 
 | Tool | Plans | Billing | Analytics |
@@ -566,7 +568,7 @@ The three Analytics tools are included in source; check `tools/list` for availab
 
 ## Analytics
 
-All three tools require Plus, Pro, Team, or Enterprise. API keys authenticate the caller. Analytics authorization uses the live subscription and user policy; no Analytics-specific key scope, permission migration, or key reissue is required. Plan access does not grant user permissions. The existing Root/SA2 policy engine evaluates user/group policies, permission boundaries, and organization controls. No roles or policies are automatically granted by this release.
+All three tools require Plus, Pro, or Enterprise. API keys authenticate the caller. Analytics authorization uses the live subscription and user policy; no Analytics-specific key scope, permission migration, or key reissue is required. Plan access does not grant user permissions. The existing Root/SA2 policy engine evaluates user/group policies, permission boundaries, and organization controls. No roles or policies are automatically granted by this release.
 
 | Operation | Required user actions |
 |---|---|

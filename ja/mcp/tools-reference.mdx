@@ -66,6 +66,8 @@ const tools = data.tools; // Tool listing
 
 サービス側のエラーコードがない場合は `TOOL_ERROR` を使います。`retryable` はサービスが指定しない限り `false` です。すでに処理が行われた可能性のある操作を繰り返してよいという承認ではありません。SDKによる引数検証の失敗は `INVALID_ARGUMENTS`、未知のMCPツール名は `UNKNOWN_TOOL` です。通信・認証エラーは、ツール応答が生成される前にリクエストを拒否する場合があります。
 
+Skills・Analytics・Contexts・Webhooks・Custom MCPは、すべてPlus以上で利用できます。月間Tool Call枠とSA2サービスアカウント数は[プランと利用枠](/ja/mcp/overview#プランと利用枠)を参照してください。
+
 ## プラン・課金・Analytics の一覧
 
 | ツール | 利用可能プラン | 課金 | Analytics |
@@ -566,7 +568,7 @@ Analyticsの3ツールはソースに含まれます。接続先での提供状�
 
 ## Analytics
 
-3ツールともPlus / Pro / Team / Enterpriseで利用できます。APIキーは呼出元の認証に使います。Analyticsの認可は契約プランとユーザーポリシーで判定するため、Analytics専用のキー権限設定・権限移行・キー再発行は不要です。プラン契約だけでユーザー権限は付与されません。既存のRoot/SA2ポリシー判定で、ユーザー・グループのポリシー、Permission Boundary、組織の制御を評価します。この更新でロールやポリシーを自動付与することはありません。
+3ツールともPlus / Pro / Enterpriseで利用できます。APIキーは呼出元の認証に使います。Analyticsの認可は契約プランとユーザーポリシーで判定するため、Analytics専用のキー権限設定・権限移行・キー再発行は不要です。プラン契約だけでユーザー権限は付与されません。既存のRoot/SA2ポリシー判定で、ユーザー・グループのポリシー、Permission Boundary、組織の制御を評価します。この更新でロールやポリシーを自動付与することはありません。
 
 | 操作 | 必要なユーザー権限 |
 |---|---|
